@@ -1,0 +1,7 @@
+# Whitelist: only the adapter, docs and diagram are tracked.
+*
+!.gitignore
+!README.md
+!shim.py
+!voice-assistant-runbook.md
+!VAAI Hybrid AI Voice Assistant Diagram.png
