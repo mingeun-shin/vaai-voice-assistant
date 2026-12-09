@@ -1,4 +1,4 @@
-# Frieren — Local Voice Assistant
+# VAAI — Local Voice Assistant Runbook
 
 ## Start the servers
 
@@ -35,7 +35,7 @@ Open the browser URL printed by SillyTavern. If it conflicts with MLX Audio on p
 - TTS provider: OpenAI Compatible.
 - TTS endpoint: `http://127.0.0.1:8001/v1/audio/speech`.
 - Voice: `clone`; enable automatic generation.
-- Select the Frieren character.
+- Select your character card.
 
 ## Test TTS independently
 
@@ -43,15 +43,15 @@ Open the browser URL printed by SillyTavern. If it conflicts with MLX Audio on p
 curl -sS --fail --max-time 330 \
   http://127.0.0.1:8001/v1/audio/speech \
   -H 'Content-Type: application/json' \
-  -d '{"input":"Come here, dear. There is no hurry. You can rest now.","voice":"clone","model":"tts-1"}' \
-  -o /tmp/frieren-test.wav \
+  -d '{"input":"Hello there. This is a test of the local voice assistant.","voice":"clone","model":"tts-1"}' \
+  -o /tmp/vaai-test.wav \
   -w '\nGeneration time: %{time_total}s\n' \
-  && afplay /tmp/frieren-test.wav
+  && afplay /tmp/vaai-test.wav
 ```
 
 ## Notes
 
-- Keep `shim.py`, `ref.wav`, and `ref_text.txt` in `~/Desktop/vaai`.
+- By default `shim.py` reads `ref.wav` and `ref_text.txt` from `~/Desktop/vaai`. Override with env vars: `VAAI_DIR`, `VAAI_REF_AUDIO`, `VAAI_REF_TEXT`, `VAAI_MODEL`, `VAAI_BACKEND_URL`.
 - Current TTS model: `mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit`.
 - Restart the shim after changing the reference transcript.
 - Stop each server with `Ctrl+C`.

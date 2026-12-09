@@ -58,7 +58,7 @@ Models evaluated under the 16 GB constraint: `Qwen3-TTS-12Hz-0.6B-Base-4bit` and
 Requirements: macOS on Apple Silicon, Python 3.10+, [mlx-audio](https://github.com/Blaizzy/mlx-audio), `fastapi`, `uvicorn`, `httpx`, and a SillyTavern install with a Gemini API key.
 
 ```bash
-pip install fastapi uvicorn httpx mlx-audio
+pip install -r requirements.txt
 ```
 
 You supply your own reference clip and transcript, which are not included in this repo:
@@ -68,7 +68,7 @@ You supply your own reference clip and transcript, which are not included in thi
 
 Only clone voices you have the right to use.
 
-`shim.py` currently reads these from `~/Desktop/vaai/`. Edit `REF_AUDIO`, `REF_TEXT` and `MODEL` at the top of the file if you keep them elsewhere.
+By default `shim.py` reads them from `~/Desktop/vaai/`. Override with environment variables: `VAAI_DIR`, `VAAI_REF_AUDIO`, `VAAI_REF_TEXT`, `VAAI_MODEL`, `VAAI_BACKEND_URL`.
 
 See [`voice-assistant-runbook.md`](voice-assistant-runbook.md) for the full startup sequence, SillyTavern settings and a curl test.
 
@@ -97,3 +97,7 @@ Ideas, not implemented yet: streaming audio and sentence-level synthesis, runnin
 ## Status
 
 Functional experimental prototype.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

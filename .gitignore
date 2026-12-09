@@ -3,5 +3,7 @@
 !.gitignore
 !README.md
 !shim.py
+!requirements.txt
+!LICENSE
 !voice-assistant-runbook.md
 !VAAI Hybrid AI Voice Assistant Diagram.png
